@@ -1,0 +1,15 @@
+{
+  "name": "investment-portfolio-qa",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:headless": "HEADLESS=true playwright test",
+    "test:report": "playwright test --reporter=html && echo 'Relatório em qa/playwright-report'"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.48.0"
+  }
+}

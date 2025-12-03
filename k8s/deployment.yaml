@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: investment-backend
+  labels:
+    app: investment-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: investment-backend
+  template:
+    metadata:
+      labels:
+        app: investment-backend
+    spec:
+      containers:
+        - name: backend
+          image: investment-backend:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 3000
+          env:
+            - name: NODE_ENV
+              value: "development"
+            - name: MONGODB_URI
+              value: "mongodb://mongo:27017/investment-portfolio"
+            - name: JWT_SECRET
+              value: "your-super-secret-jwt-key-change-in-production"
+            - name: RABBITMQ_URL
+              value: "amqp://admin:password@rabbitmq:5672"
+            - name: ENABLE_TELEMETRY
+              value: "true"
+            - name: DISABLE_RATE_LIMIT
+              value: "true"
+

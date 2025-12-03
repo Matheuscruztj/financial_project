@@ -1,0 +1,63 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  # - "first_rules.yml"
+  # - "second_rules.yml"
+
+scrape_configs:
+  # Prometheus itself
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # Investment Portfolio API
+  - job_name: 'investment-portfolio-api'
+    static_configs:
+      - targets: ['app:9464']
+    metrics_path: '/metrics'
+    scrape_interval: 10s
+    scrape_timeout: 5s
+    honor_labels: true
+
+  # Investment Portfolio API (Express Prometheus via /api/metrics)
+  - job_name: 'investment-portfolio-api-http'
+    static_configs:
+      - targets: ['app:3000']
+    metrics_path: '/api/metrics'
+    scrape_interval: 10s
+    scrape_timeout: 5s
+    honor_labels: true
+
+  # Loki
+  - job_name: 'loki'
+    static_configs:
+      - targets: ['loki:3100']
+    metrics_path: '/metrics'
+    scrape_interval: 15s
+
+  # Tempo
+  - job_name: 'tempo'
+    static_configs:
+      - targets: ['tempo:3200']
+    metrics_path: '/metrics'
+    scrape_interval: 15s
+
+  # MongoDB (opcional - se quiser monitorar o MongoDB diretamente)
+  # - job_name: 'mongodb'
+  #   static_configs:
+  #     - targets: ['mongo:27017']
+  #   metrics_path: '/metrics'
+
+  # Redis (opcional - se quiser monitorar o Redis diretamente)
+  # - job_name: 'redis'
+  #   static_configs:
+  #     - targets: ['redis:6379']
+  #   metrics_path: '/metrics'
+
+  # RabbitMQ (opcional - se quiser monitorar o RabbitMQ diretamente)
+  # - job_name: 'rabbitmq'
+  #   static_configs:
+  #     - targets: ['rabbitmq:15672']
+  #   metrics_path: '/metrics' 
